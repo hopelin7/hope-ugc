@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hope · UGC Creator</title>
-<meta name="description" content="Hope makes UGC videos for food, lifestyle and beauty brands in New York.">
+<meta name="description" content="Hope makes UGC videos for food, lifestyle, beauty and tech brands in New York.">
 <meta name="theme-color" content="#22120f">
 <meta property="og:title" content="Hope · UGC Creator">
-<meta property="og:description" content="UGC videos for food, lifestyle and beauty brands in New York.">
+<meta property="og:description" content="UGC videos for food, lifestyle, beauty and tech brands in New York.">
 <meta property="og:image" content="/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -163,7 +163,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
     <figure class="ph p4" data-speed="-90"><img src="media/ph-car.jpg" alt=""></figure>
   </div>
   <h1 class="rv">Hi, I'm <em>Hope.</em></h1>
-  <p class="rv">I make UGC videos for food, lifestyle and beauty brands in New York.</p>
+  <p class="rv">I make UGC videos for food, lifestyle, beauty and tech brands in New York.</p>
   <div class="cue"><i></i>Scroll</div>
 </header>
 
@@ -179,7 +179,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
   <h2><span class="line"><span>I film the stuff</span></span><span class="line"><span>I'd actually tell</span></span><span class="line"><span>my friends <em>about.</em></span></span></h2>
   <div class="about-r">
     <figure class="about-ph"><img src="media/ph-park.jpg" alt="Hope walking through autumn leaves in a London park"><figcaption>London, in the fall</figcaption></figure>
-    <p class="rv">Restaurants, recipes, my morning matcha, what's in my makeup bag. I shoot on my phone and talk the way I normally talk. You get the edited video plus the raw clips, ready to post or run as an ad.</p>
+    <p class="rv">Restaurants, recipes, my morning matcha, what's in my makeup bag, my desk setup. I shoot on my phone and talk the way I normally talk. You get the edited video plus the raw clips, ready to post or run as an ad.</p>
   </div>
 </section>
 
@@ -242,8 +242,8 @@ const films=[
  ["v8","Date night storytime","Lifestyle · Storytime"]];
 const track=document.getElementById("track");
 track.innerHTML=films.map((f,i)=>`<article class="film"><button class="sc" type="button" aria-label="Play ${f[1]} with sound"><video data-src="media/${f[0]}.mp4" poster="media/${f[0]}.jpg" muted loop playsinline preload="none"></video><span>Sound off</span><b>${f[1]}</b></button><p><span>${f[2]}</span><span>${String(i+1).padStart(2,"0")}</span></p></article>`).join("");
-const ni=[["Food & drink","Restaurant visits, taste tests and recipes that make people hungry.","v4"],["Lifestyle","Day-in-my-life, unboxings and fitness, with products in real use.","v12"],["Beauty & skincare","Get-ready-with-me routines and honest first impressions.","v11"]];
-document.getElementById("niches").innerHTML=ni.map((n,i)=>`<li><span>0${i+1}</span><h3>${n[0]}</h3><p>${n[1]}</p><div class="th"><video data-src="media/${n[2]}.mp4" poster="media/${n[2]}.jpg" muted loop playsinline preload="none"></video></div></li>`).join("");
+const ni=[["Food & drink","Restaurant visits, taste tests and recipes that make people hungry.","v4"],["Lifestyle","Day-in-my-life, unboxings and fitness, with products in real use.","v12"],["Beauty & skincare","Get-ready-with-me routines and honest first impressions.","v11"],["Tech & apps","App walkthroughs, desk setups and the gadgets I use every day.","img:ph-desk"]];
+document.getElementById("niches").innerHTML=ni.map((n,i)=>`<li><span>0${i+1}</span><h3>${n[0]}</h3><p>${n[1]}</p><div class="th">${n[2].startsWith("img:")?`<img src="media/${n[2].slice(4)}.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:`<video data-src="media/${n[2]}.mp4" poster="media/${n[2]}.jpg" muted loop playsinline preload="none"></video>`}</div></li>`).join("");
 
 const all=[...document.querySelectorAll("video")];
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.dataset.src&&!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.25});

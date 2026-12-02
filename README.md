@@ -1,5 +1,5 @@
 # Hope · UGC portfolio
 
-UGC videos for food, lifestyle and beauty brands in New York.
+UGC videos for food, lifestyle, beauty and tech brands in New York.
 
 Live site: https://hopelin7.github.io/hope-ugc/
