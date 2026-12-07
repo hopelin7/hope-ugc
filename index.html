@@ -169,8 +169,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
 
 <section class="zoom" aria-label="Featured video">
   <div class="stick"><div class="screen" id="screen">
-    <video id="feat" src="media/v11.mp4" poster="media/v11.jpg" muted loop playsinline autoplay preload="metadata"></video>
-    <small>Featured · Beauty · Get ready with me</small>
+    <video id="feat" src="media/v14.mp4" poster="media/v14.jpg" muted loop playsinline autoplay preload="metadata"></video>
+    <small>Featured · Judydoll · Get ready with me</small>
     <button class="snd" id="featSnd" type="button">Sound on</button>
   </div></div>
 </section>
@@ -209,7 +209,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
   <div class="niches pad">
     <h2>What I make</h2>
     <ul id="niches"></ul>
-    <p class="proof">Gifted PR from <b>Judydoll</b> · video coming soon</p>
+    <p class="proof">Latest: my get-ready-with-me for <b>Judydoll</b>, featured at the top</p>
   </div>
 </section>
 
@@ -231,6 +231,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
 {
 const films=[
  ["v13","Unboxing my Monos carry-on","Travel · Unboxing"],
+ ["v11","Get ready with me","Beauty · GRWM"],
  ["v12","Your sign to get a pink KitchenAid","Lifestyle · Unboxing"],
  ["v5","Iced matcha with oat milk","Drink · Recipe"],
  ["v4","Sushi date at Mr. Moto","Food · Restaurant"],
@@ -242,7 +243,7 @@ const films=[
  ["v8","Date night storytime","Lifestyle · Storytime"]];
 const track=document.getElementById("track");
 track.innerHTML=films.map((f,i)=>`<article class="film"><button class="sc" type="button" aria-label="Play ${f[1]} with sound"><video data-src="media/${f[0]}.mp4" poster="media/${f[0]}.jpg" muted loop playsinline preload="none"></video><span>Sound off</span><b>${f[1]}</b></button><p><span>${f[2]}</span><span>${String(i+1).padStart(2,"0")}</span></p></article>`).join("");
-const ni=[["Food & drink","Restaurant visits, taste tests and recipes that make people hungry.","v4"],["Lifestyle","Day-in-my-life, unboxings and fitness, with products in real use.","v12"],["Beauty & skincare","Get-ready-with-me routines and honest first impressions.","v11"],["Tech & apps","App walkthroughs, desk setups and the gadgets I use every day.","img:ph-desk"]];
+const ni=[["Food & drink","Restaurant visits, taste tests and recipes that make people hungry.","v4"],["Lifestyle","Day-in-my-life, unboxings and fitness, with products in real use.","v12"],["Beauty & skincare","Get-ready-with-me routines and honest first impressions.","v14"],["Tech & apps","App walkthroughs, desk setups and the gadgets I use every day.","img:ph-desk"]];
 document.getElementById("niches").innerHTML=ni.map((n,i)=>`<li><span>0${i+1}</span><h3>${n[0]}</h3><p>${n[1]}</p><div class="th">${n[2].startsWith("img:")?`<img src="media/${n[2].slice(4)}.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`:`<video data-src="media/${n[2]}.mp4" poster="media/${n[2]}.jpg" muted loop playsinline preload="none"></video>`}</div></li>`).join("");
 
 const all=[...document.querySelectorAll("video")];
